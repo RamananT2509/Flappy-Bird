@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Flappy Bird – Neon Edition</title>
+  <meta name="description" content="A stunning Flappy Bird game with neon aesthetics, smooth animations, and responsive layout. Tap or click to make the bird fly!" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Inter:wght@400;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <div id="game-wrapper">
+
+    <!-- Animated background stars -->
+    <div id="bg-stars"></div>
+
+    <!-- Canvas -->
+    <canvas id="gameCanvas"></canvas>
+
+    <!-- START SCREEN -->
+    <div id="start-screen" class="overlay active">
+      <div class="overlay-card">
+        <div class="bird-logo">🐦</div>
+        <h1 class="game-title">FLAPPY BIRD</h1>
+        <p class="subtitle">NEON EDITION</p>
+        <div class="score-badge" id="best-score-display">BEST: 0</div>
+        <button id="start-btn" class="btn btn-primary">▶  PLAY</button>
+        <p class="hint-text">Click / Tap / Space to fly</p>
+      </div>
+    </div>
+
+    <!-- GAME OVER SCREEN -->
+    <div id="gameover-screen" class="overlay">
+      <div class="overlay-card">
+        <div class="crash-icon">💥</div>
+        <h2 class="game-title">GAME OVER</h2>
+        <div class="score-display-group">
+          <div class="score-item">
+            <span class="score-label">SCORE</span>
+            <span id="final-score" class="score-val">0</span>
+          </div>
+          <div class="divider"></div>
+          <div class="score-item">
+            <span class="score-label">BEST</span>
+            <span id="final-best" class="score-val gold">0</span>
+          </div>
+        </div>
+        <div id="new-record-badge" class="new-record hidden">🏆 New Record!</div>
+        <button id="restart-btn" class="btn btn-primary">↺  PLAY AGAIN</button>
+        <button id="menu-btn" class="btn btn-secondary">⌂  MAIN MENU</button>
+      </div>
+    </div>
+
+    <!-- HUD (visible during gameplay) -->
+    <div id="hud" class="hidden">
+      <div id="hud-score">0</div>
+      <div id="pause-btn" title="Pause">⏸</div>
+    </div>
+
+    <!-- PAUSED SCREEN -->
+    <div id="paused-screen" class="overlay">
+      <div class="overlay-card">
+        <div class="pause-icon">⏸️</div>
+        <h2 class="game-title">PAUSED</h2>
+        <button id="resume-btn" class="btn btn-primary">▶  RESUME</button>
+        <button id="quit-btn" class="btn btn-secondary">✕  QUIT</button>
+      </div>
+    </div>
+
+  </div>
+
+  <script src="game.js"></script>
+</body>
+</html>
